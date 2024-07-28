@@ -90,4 +90,55 @@ ServiceTest는 Service안의 순수 자바 코드를 검증한다. 이게 만약
 
 Mockito는 특정 객체를 가짜로 대체할 Mocking을 제공하고 있고, @Mock, @MockBean, @Spy , @SpyBean 
 
+의존성 연결 느슨하게 만들기 
 
+- ServiceTest에는 Mockito를 사용 (@ExtendWith)
+- @Mock으로 선언한 객체는 의존하고 있는 실제 객체 대신에 @Mock으로 선언한 객체로 바꿔치기 된다.
+- Service내에 의존하는 Repository를 @Mock으로 선언하면 Repository Bean에 의존하지 않고 테스트가 가능해진다.
+- Service 클래스를 @InjectMocks로 선언함으로써, @Mock으로 선언된 가짜 객체들을 의존한 Service 객체가 생성됨
+
+```
+@ExtendWith(MockitoExtension.class)
+class UserServiceTest {
+   @Mock
+   private UserRepository userRepository;
+
+   @InjectMocks
+   private UserService userService;
+
+   @Spy
+   private JwtUtil jwtUtil;
+
+   @Spy // spy는 실제 객체를 주입해준다. 메서드들도 실제로 존재함.
+   private BcryptPasswordEncoder psswordEncoder;
+
+
+    @Test
+    @DisplayName("회원가입")
+    void signup() {
+        //given 입력값 리턴값
+        SignupRequest request = SignupRequest.builder()
+                .username("itzip")
+                .password("itzip1234")
+                .email("itzip@naver.com")
+                .build();
+
+        when(userRepository.findByUsername(any(String.class)))
+                .thenReturn(Optional.empty());
+        //when
+        ResponseStatusDto response = userService.signup(request);
+        
+        //then
+        assertThat(response.getStatusCode()).isEqualTo(StatusEnum.SIGNUP_SUCCESS.getStatusCode());
+        assertThat(response.getMsg()).isEqualTo(StatusEnum.SIGNUP_SUCCESS.getMsg()); // 여기서는 필드값을 비교해도 됩니다. 꼭 이런식으로 안해도됨. 
+
+        verify(userRepository, times(1)).save(any(User.class));
+    }
+}
+```
+
+- @ExtendWith(MockitoExtension.class) 테스트 클래스가 Mockito를 사용함을 의미한다.
+- @Mock: 실제 구현된 객체 대신에 Mock 객체를 사용하게 될 클래스를 의미합니다. 테스트 런타임 시 해당 객체 대신 Mock 객체가 주입되어 Unit Test가 처리됩니다.
+- @InjectMocks: Mock 객체가 주입된 클래스를 사용하게 될 클래스를 의미합니다. 테스트 런타임 시 클래스 내부에 선언된 멤버 변수들 중에서 @Mock으로 등록된 클래스의 변수에 실제 객체 대신 Mock객체가 주입되어 UnitTest진행된다. 
+
+컨트롤러 테스트는 작성할 지에 대한 논의 후 작성 예정
