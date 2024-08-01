@@ -84,6 +84,10 @@ class UserSwagger {
 - `description`: schema에서 설명할 필드의 값
 - `example`: example Value에 들어갈 예시 값
 
+![image](https://github.com/user-attachments/assets/38e883ab-6482-4138-95c3-af66e0569762)
+![image](https://github.com/user-attachments/assets/3179d8d0-2c49-4e5d-965e-c8e7d1ce4971)
+
+
 ## 2. 각각의 파라미터별 문서 작성하는 방법
 
 ### 1. `@PathVariable`
