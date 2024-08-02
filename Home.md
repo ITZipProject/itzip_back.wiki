@@ -17,7 +17,7 @@
 ## 🛠️ 기술 스택
 
 ### 🎨 프론트엔드
-- **React** :
+- **React** :  
 
 ### 💻 백엔드
 - **Spring Security** : 인증, 권한 관리, 데이터 보호 등 인가, 보호 관리를 위해 채택한다.
@@ -50,7 +50,7 @@
 
 <br/>
 
-## 문서 도구
+## 📜 문서 도구
 - **ERD Cloud** :
 - **draw.io** :
 - **Swagger** :
@@ -72,12 +72,17 @@
     - **Class** : PascalCase
     - **Variable** : camelCase
     - **Constant** : UPPER_CASE
+
 - **들여쓰기:** 4 Space
+
 - **Git 브랜치 전략** : GitHub-Flow
+
 - **커밋 메시지 규칙** : commit 컨벤션 Page 참고
 
 <br/>
 
 ## 📚 문서 관리
+
 - **관리 방법 1:** 
+
 - **관리 방법 2:** 
