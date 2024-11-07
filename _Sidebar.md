@@ -6,6 +6,7 @@
 - 📜 [스웨거 가이드라인](https://github.com/ITZipProject/itzip_back/wiki/%F0%9F%93%9C-%EC%8A%A4%EC%9B%A8%EA%B1%B0-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8-%F0%9F%93%9C)
 - ☔️ [테스트 코드 가이드라인](https://github.com/ITZipProject/itzip_back/wiki/%E2%98%94%EF%B8%8F-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%A0%81%EC%9A%A9-%EC%82%AC%EC%9C%A0%EC%99%80-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8-%E2%98%94%EF%B8%8F)
 - 🚨 [공통 응답 및 예외처리](https://github.com/ITZipProject/itzip_back/wiki/%F0%9F%9A%A8-%ED%95%84%EB%8F%85!-%EA%B3%B5%ED%86%B5-%EC%9D%91%EB%8B%B5-%EB%B0%8F-%EC%98%88%EC%99%B8%EC%B2%98%EB%A6%AC-%F0%9F%9A%A8)
+- 🛠️ [코드리팩토링] ()
 
 ## 💡 관련 링크
 - 📂 [GitHub Repository](https://github.com/ITZipProject/itzip_back) 
